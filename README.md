@@ -194,8 +194,6 @@ Chênh lệch năng suất không đủ để kết luận nhân viên Delivery 
 
 ## 8. Cấu trúc thư mục dự án
 
-Cấu trúc đề xuất khi đưa toàn bộ dự án lên GitHub; cần đối chiếu tên các tệp SQL và Power BI thực tế trước khi đăng.
-
 ```text
 LaDe_Logistics_Analytics/
 ├── README.md
@@ -215,27 +213,19 @@ LaDe_Logistics_Analytics/
 └── report/
 ```
 
-## 9. Hướng dẫn tái thực hiện dự án
+## 9. Hướng dẫn sử dụng
 
-1. Chuẩn bị hai tệp dữ liệu trích xuất `pickup_five_cities.csv` và `delivery_five_cities.csv`. Nếu dùng dữ liệu LaDe khác, cần tái tạo phạm vi phân tích tương ứng; kết quả có thể khác nếu các bản ghi trích xuất khác nhau.
-2. Khởi động SQL Server (qua Docker nếu dùng môi trường tương tự) và kết nối bằng SSMS.
-3. Điều chỉnh đường dẫn nhập CSV theo môi trường thực tế và chạy lần lượt các tệp SQL từ 01 đến 05.
-4. Mở báo cáo Power BI, điều chỉnh kết nối đến SQL Server nếu cần. Môi trường dự án sử dụng `localhost,1434` và cơ sở dữ liệu `LaDe_Logistics`.
-5. Làm mới dữ liệu nếu cần, đối chiếu số bản ghi và KPI với SQL, kiểm tra bộ lọc ngày và thành phố.
+1. Chuẩn bị dữ liệu Pickup và Delivery từ bộ dữ liệu LaDe.
+2. Thực thi các tập lệnh SQL theo thứ tự từ 01 đến 05.
+3. Mở dashboard bằng Power BI Desktop.
+4. Xem báo cáo Business Insights trong thư mục report.
 
-Báo cáo sử dụng chế độ Import; có thể xem và phân tích dữ liệu đã nhập mà không cần SQL Server đang chạy. Khi làm mới dữ liệu từ nguồn, cần kết nối SQL Server hoạt động.
+## 10. Giới hạn phân tích
 
-## 10. Giới hạn dữ liệu và phân tích
-
-- Phạm vi chỉ gồm 15 ngày từ hai tệp trích xuất, chưa đại diện cho toàn bộ LaDe.
-- Năm 2000 là năm quy ước, không phải năm vận hành thực tế.
-- Tổng hoạt động không đồng nghĩa số đơn hàng duy nhất giữa hai tập dữ liệu.
-- Pickup có dữ liệu của 5 thành phố, trong khi Delivery chỉ có 3 thành phố trong phạm vi này.
-- Các trường GPS bị thiếu hoặc có hạn chế về tọa độ, nên chưa phân tích tuyến đường và khoảng cách.
-- Các trường hợp giao trong 0 phút vẫn được giữ lại; kết quả có thể nhạy với cách xử lý nhóm này.
-- Không có thời hạn SLA giao hàng đã xác minh để tính tỷ lệ giao hàng đúng hạn.
-- Năng suất chưa phản ánh số giờ làm việc thực tế hay độ phức tạp từng đơn.
-- Kết quả mang tính mô tả; các đề xuất chưa được triển khai hay đánh giá hiệu quả thực tế.
+- Phạm vi phân tích chỉ bao gồm 15 ngày dữ liệu.
+- Dữ liệu Pickup bao gồm 5 thành phố, Delivery bao gồm 3 thành phố.
+- Chưa có thông tin đầy đủ về SLA giao hàng và chi phí vận hành.
+- Kết quả mang tính mô tả, chưa được kiểm chứng thông qua triển khai thực tế.
 
 ## 11. Tài liệu tham khảo
 
